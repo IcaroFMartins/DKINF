@@ -1,0 +1,31 @@
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+Z                             Z
+Z                         K   Z
+Z   F                         Z
+Z   ZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+Z       D                     Z
+Z       H                     Z
+Z       H                     Z
+Z       S           C         Z
+Z   ZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+Z                     D       Z
+Z                     H       Z
+Z                     H       Z
+Z    C    E           S       Z
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZ   Z
+Z       D                     Z
+Z       H                     Z
+Z       H                     Z
+Z       S   C       E   M     Z
+Z   ZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+Z                     D       Z
+Z                     H       Z
+Z                     H       Z
+Z                     S C     Z
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZ   Z
+Z       D                     Z
+Z       H                     Z
+Z       H                     Z
+Z       S C                P  Z
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ

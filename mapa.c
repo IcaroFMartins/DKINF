@@ -8,33 +8,39 @@ char* alocaMatriz(void) {
     return (char*) malloc(sizeof(char) * NCOL * NLIN);
 }
 
-char* carregaMapa(mario* player,int fase) {
+/* Lê a célula (row, col) com segurança: fora dos limites, devolve 'Z'
+   (parede), para nenhuma entidade sair do mapa. */
+char celula(char* matrix, int row, int col) {
+    if (matrix == NULL) return 'Z';
+    if (row < 0 || row >= NLIN || col < 0 || col >= NCOL) return 'Z';
+    return matrix[row * NCOL + col];
+}
+
+char* carregaMapa(mario* player, int fase) {
     // Variável temporária para cada caractere lido do arquivo
     char tmpChar;
 
     // Aloca a matriz do mapa na memória
     char* matrix = alocaMatriz();
+    if (matrix == NULL) return NULL;
 
     // Inicializa a matriz com espaços em branco
     for (int i = 0; i < NCOL * NLIN; i++) {
         matrix[i] = ' ';
     }
 
-    // Forma muito ruim de fazer a string do nome do arquivo de mapaX.txt
-    char *nome1 = "mapa";
-    char *nome2 = ".txt";
-    char mapaNome[10];
-    for (int i=0;i<4;i++)
-      mapaNome[i] = nome1[i];
-    mapaNome[4] = 48+fase;
-    for (int i=0;i<5;i++)
-      mapaNome[i+5] = nome2[i];
-
+    /* Nome do arquivo: mapa<fase>.txt (antes o código montava o nome
+       caractere a caractere e o arquivo se chamava mapa.txt, então
+       carregar a fase 1 já falhava; o crash ao passar da última fase
+       vinha daqui: mapa4.txt não existe e o main.c original tratava
+       NULL como erro fatal). */
+    char mapaNome[32];
+    snprintf(mapaNome, sizeof(mapaNome), "mapa%d.txt", fase);
 
     // Abre o arquivo de mapa para leitura
     FILE* maps = fopen(mapaNome, "r");
     if (maps == NULL) {
-        printf("Error: Could not open file.\n");
+        printf("Error: Could not open file %s.\n", mapaNome);
         free(matrix); // Libera memória se o arquivo não puder ser aberto
         return NULL;
     }
@@ -62,6 +68,9 @@ char* carregaMapa(mario* player,int fase) {
                 player->pos[1] = (float) col;
                 matrix[idx] = ' '; // Substitui 'P' por espaço no mapa
             } else {
+                /* 'K' (gorila), 'E' (inimigo), 'C' (moeda), 'M' (martelo)
+                   e 'F' (princesa) ficam na matriz: iniciaFase() os lê
+                   e transforma em entidades; o desenho usa os sprites. */
                 matrix[idx] = tmpChar; // Guarda o caractere do mapa na matriz
             }
 
@@ -76,6 +85,11 @@ char* carregaMapa(mario* player,int fase) {
 bool isSolid(char block) {
     // Retorna true se o bloco for um tipo sólido que bloqueia o jogador
     return (block == 'Z');
+}
+
+bool isEscada(char block) {
+    // S = base da escada, D = topo, H = meio (conforme o Guia DKINF)
+    return (block == 'S' || block == 'D' || block == 'H');
 }
 
 void printaMatriz(char* matrix) {

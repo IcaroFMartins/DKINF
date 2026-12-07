@@ -1,11 +1,11 @@
 # Compilador, opções de compilação, bibliotecas e nome do executável
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c99
-LIBS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+CFLAGS = -Wall -Wextra -std=c99 -I/usr/local/include
+LIBS = -L/usr/local/lib -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 TARGET = jogo
 
 # Arquivos fonte do projeto e seus objetos correspondentes
-SRC = main.c mapa.c player.c render.c
+SRC = main.c mapa.c player.c render.c entidades.c assets.c ranking.c
 OBJ = $(SRC:.c=.o)
 
 # Regra padrão: compila o executável final

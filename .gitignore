@@ -1,0 +1,4 @@
+# Arquivos gerados na compilação (não vão para o GitHub)
+*.o
+jogo
+ranking.bin

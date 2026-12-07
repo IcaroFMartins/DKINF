@@ -9,5 +9,8 @@ char* alocaMatriz(void);
 char* carregaMapa(mario* player,int fase);
 void printaMatriz(char* matrix);
 void printaMatriz2(char* matrix, const mario player);
+bool isSolid(char block);
+bool isEscada(char block);
+char celula(char* matrix, int row, int col);
 
 #endif // MAPA_H
