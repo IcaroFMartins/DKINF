@@ -1,13 +1,16 @@
 # Créditos — artes e sons do DKINF
 
-Toda a arte e todo o áudio deste jogo são **originais**, criados para este
-projeto. **Nenhum sprite ou som foi copiado do arcade Donkey Kong da
-Nintendo nem baixado de qualquer fonte com direitos autorais.**
+**Autores: Ícaro Ferreira Martins e William Falenski.**
+
+Toda a arte e todo o áudio deste jogo são **originais**, criados pelos
+autores para este projeto. **Nenhum sprite ou som foi copiado do arcade
+Donkey Kong da Nintendo nem baixado de qualquer fonte com direitos
+autorais.**
 
 ## Sprites — `assets/sprites/`
 
-Pixel art original, desenhada por nós (grids de pixels definidos à mão)
-e gerada como PNG pelo script `tools/gerar_sprites.py` (biblioteca PIL).
+Pixel art original dos autores, com grades de pixels definidas por eles e
+exportada como PNG pelo script `tools/gerar_sprites.py` (biblioteca PIL).
 
 - `heroi_parado.png`, `heroi_andando.png`, `heroi_pulo.png`,
   `heroi_escalada.png` — o herói: macacão vermelho, camisa azul e boné
@@ -46,12 +49,8 @@ Nenhum arquivo de áudio foi baixado de nenhuma fonte.
 Formato: WAV mono, 22050 Hz, 16 bits. Licença: sons originais deste
 projeto, livres para uso dentro do DKINF.
 
-## O que NÃO foi usado
+## O que não foi usado
 
-- Nada das pastas `DKINFsprites/` nem da branch `origin/bugsfuncionais`
-  do repositório (sprites `DK_Arcade_*`, `mario_*`, `Pauline`,
-  `Sound/*.wav`, `background/*`, `bonus/*`): são materiais extraídos do
-  arcade da Nintendo, com direitos autorais, e foram deliberadamente
-  descartados.
-- Nenhum download de sprite ou som da Nintendo ou de qualquer outra
-  fonte externa.
+Nenhum sprite ou som da Nintendo ou de qualquer outra fonte externa foi
+usado no jogo. Materiais de referência com direitos autorais que circularam
+durante o desenvolvimento ficaram fora da versão final.

@@ -3,6 +3,8 @@
 Jogo estilo Donkey Kong clássico (arcade, 1981), feito em **C com raylib**,
 como trabalho de fim de semestre da UFRGS (Ciência da Computação).
 
+**Autores: Ícaro Ferreira Martins e William Falenski.**
+
 Suba pelas vigas e escadas, desvie dos barris jogados pelo gorila e das
 chamas, pegue moedas e o martelo, e resgate a princesa no topo das 3 fases.
 
@@ -22,8 +24,9 @@ vão para o GitHub (ver `.gitignore`).
 
 ## Gerar os sprites e sons
 
-Os sprites (PNG) e os sons (WAV) são gerados por scripts, não são arquivos
-desenhados ou gravados à mão. Depois de clonar o repositório, rode:
+Os sprites (PNG) e os sons (WAV) foram criados pelos autores em scripts
+próprios do projeto, que geram os arquivos finais. Depois de clonar o
+repositório, rode:
 
 ```bash
 python3 tools/gerar_sprites.py   # cria os PNGs em assets/sprites/
@@ -103,20 +106,13 @@ Cada mapa é um arquivo de texto 31×31. Caracteres:
 | `S` / `D` / `H` | escada (base / topo / meio) |
 | (espaço) | vazio |
 
-## O que foi feito (em relação ao código original)
+## Funcionalidades implementadas
 
-O código original do Ícaro (menu mínimo, movimento com gravidade/pulo,
-colisão com plataformas `Z` e troca de fase ao tocar em `F`) foi mantido
-como base e evoluído — nada dele foi apagado sem necessidade:
-
-- **Corrigido o carregamento de mapas**: `carregaMapa()` procurava
-  `mapa1.txt`, `mapa2.txt` etc., mas só existia `mapa.txt`. Agora existem
-  os 3 mapas, com dificuldade crescente (fase 1: 1 chama, barris a cada
+- **Três fases** com dificuldade crescente (fase 1: 1 chama, barris a cada
   3,0 s; fase 2: 2 chamas, 2,2 s; fase 3: 3 chamas, 1,6 s, 100 s).
-- **Corrigido o crash ao passar da última fase**: antes o jogo tentava
-  carregar `mapa4.txt`, que não existe. Agora a fase 3 leva à tela de
-  vitória.
-- **Removido o pulo duplo** (não é clássico) e o controle no ar.
+  Concluir a fase 3 leva à tela de vitória.
+- **Movimento do jogador** com gravidade, pulo único e sem controle no ar,
+  seguindo o comportamento do arcade clássico.
 - **Escadas funcionais** (`S`/`D`/`H`), com alinhamento à coluna da
   escada e saída no topo e na base da viga.
 - **Donkey Kong no topo** jogando barris: rolam em zigue-zague pelas
@@ -141,9 +137,11 @@ Para testar o jogo sem barris e sem inimigos (só andar, subir e chegar
 DKINF_MODO_TESTE=1 ./jogo
 ```
 
-## Créditos
+## Autoria e créditos
 
-- Código original: Ícaro Ferreira Martins.
-- Artes e sons: originais, criados para este projeto — ver
+- **Autores do projeto: Ícaro Ferreira Martins e William Falenski**,
+  alunos de Ciência da Computação da UFRGS.
+- Código do jogo, mapas, artes e sons: autoria dos autores do projeto.
+  Detalhes de origem e licença das artes e dos sons em
   `assets/CREDITOS.md`.
 - Biblioteca gráfica e de áudio: [raylib](https://www.raylib.com/) 5.0.
